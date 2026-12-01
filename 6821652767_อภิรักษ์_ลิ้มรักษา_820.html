@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>สมัครสมาชิก</title>
+</head>
+<body style="text-align: center; font-family: sans-serif;" background-color="rgba(255, 255, 255, 0.8)">
+
+    <fieldset style="display: inline-block; padding: 30px 40px; border: 1px solid #ccc; border-radius: 8px; margin: 20px auto; background-color: rgba(255, 255, 255, 0.8);">
+        
+        <h1 style="color: rgb(65, 65, 65); margin-top: 0;">กรุณากรอกข้อมูล</h1>
+
+        <form style="display: flex; flex-direction: column; align-items: center; gap: 15px;">
+
+            <input type="text" id="Fname" name="Fname" placeholder="ชื่อ" required
+                   pattern="[ก-ฮ a-zA-Z]+" title="กรอกได้เฉพาะตัวอักษรภาษาไทยและภาษาอังกฤษเท่านั้น"
+                   style="width: 400px; padding: 10px; border: 1px solid #ccc; border-radius: 0px; box-sizing: border-box;">
+
+            <input type="text" id="Lname" name="Lname" placeholder="นามสกุล" required
+                   pattern="[ก-ฮะ-ูเ-์a-zA-Z]+" title="กรอกได้เฉพาะตัวอักษรภาษาไทยและภาษาอังกฤษเท่านั้น"
+                   style="width: 400px; padding: 10px; border: 1px solid #ccc; border-radius: 0px; box-sizing: border-box;">
+
+            <input type="date" id="birthday" name="birthday" required
+                   style="width: 400px; padding: 10px; border: 1px solid #ccc; border-radius: 0px; box-sizing: border-box; background-color: rgba(159, 159, 159, 0.33);">
+
+            <input type="text" id="studentID" name="studentID" placeholder="รหัสนิสิต" required  maxlength="10"
+                   inputmode="numeric" pattern="[0-9]{10}" title="กรอกได้เฉพาะตัวเลขความยาว 10 หลักเท่านั้น"
+                   style="width: 400px; padding: 10px; border: 1px solid #ccc; border-radius: 0px; box-sizing: border-box;">
+            <input type="text" id="phone" name="phone" placeholder="เบอร์โทรศัพท์" required minlength="10" maxlength="10"
+                   inputmode="numeric" pattern="[0-9]{10}" title="กรุณากรอกเบอร์โทรศัพท์เป็นตัวเลขให้ครบ 10 หลัก"
+                   style="width: 400px; padding: 10px; border: 1px solid #ccc; border-radius: 0px; box-sizing: border-box;">
+
+            <input type="email" id="email" name="email" placeholder="อีเมล" required
+                   style="width: 400px; padding: 10px; border: 1px solid #ccc; border-radius: 0px; box-sizing: border-box;">
+
+            <div style="display: flex; width: 400px;">
+                <input type="password" id="password" name="password" placeholder="รหัสผ่าน" required minlength="8" maxlength="16"
+                       pattern="(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9])(?=.*[!@#$%^&*]).{8,16}"
+                       title="รหัสผ่านต้องยาว 8-16 ตัวอักษร ประกอบด้วยพิมพ์เล็ก (a-z), พิมพ์ใหญ่ (A-Z), ตัวเลข (0-9) และอักขระพิเศษ เช่น !@#$%"
+                       style="flex: 1; min-width: 0; padding: 10px; border: 1px solid #ccc; border-right: none; border-radius: 0px; box-sizing: border-box;">
+                <button type="button"
+                        onclick="password.type = password.type === 'password' ? 'text' : 'password'; this.textContent = password.type === 'password' ? 'Show' : 'Hide';"
+                        style="padding: 0 15px; border: 1px solid #ccc; background-color: #fff; border-radius: 0px; cursor: pointer;">Show</button>
+            </div>
+
+            <div style="display: flex; width: 400px;">
+                <input type="password" id="confirm_password" name="confirm_password" placeholder="ยืนยันรหัสผ่าน" required minlength="8" maxlength="16"
+                       style="flex: 1; min-width: 0; padding: 10px; border: 1px solid #ccc; border-right: none; border-radius: 0px; box-sizing: border-box;">
+                <button type="button"
+                        onclick="confirm_password.type = confirm_password.type === 'password' ? 'text' : 'password'; this.textContent = confirm_password.type === 'password' ? 'Show' : 'Hide';"
+                        style="padding: 0 15px; border: 1px solid #ccc; background-color: #fff; border-radius: 0px; cursor: pointer;">Show</button>
+            </div>
+
+            <label style="color: #a7a4a4; font-size: 14px; cursor: pointer;">
+                <input type="checkbox" id="terms" name="terms" required> ยอมรับ ข้อตกลงการใช้บริการ และ นโยบายความเป็นส่วนตัว
+            </label>
+
+            <button type="submit" style="width: 400px; padding: 8px; border: none; border-radius: 50px; background-color: #b30000; color: white; font-size: 16px; cursor: pointer;">
+                ลงทะเบียน
+            </button>
+
+            <div style="color: #666; font-size: 14px;">หรือ</div>    
+
+            <button type="button" link='https://www.facebook.com/login.php'
+                    style="width: 400px; padding: 8px; border: none; border-radius: 50px; background-color: #4003a8; color: white; font-size: 16px; cursor: pointer;">
+                Facebook
+            </button>
+
+            <button type="button" link='https://accounts.google.com/signin/v2/identifier?service=accountsettings&continue=https%3A%2F%2Fmyaccount.google.com%2F&flowName=GlifWebSignIn&flowEntry=ServiceLogin'
+                    style="width: 400px; padding: 8px; border: 1px solid black; border-radius: 50px; background-color: #ffffff; color: #000000; font-size: 16px; cursor: pointer;">
+                Google
+            </button>
+
+            <p style="color: #a3a3a3; font-size: 14px; margin: 5px 0 0 0;">
+                เป็นสมาชิกอยู่แล้ว 
+            </p>
+            <a href="login.html" style="color: #a3a3a3;">เข้าสู่ระบบ</a>
+        </form>
+    </fieldset>
+
+    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQRO30DUPr8rICTx184JwF1_veAJXJOHEmKeTDmPU39yTCT8nC9nc0YMT4&s=10"
+         alt="Background Image" style="width: 100%; height: auto; opacity: 0.1; position: absolute; top: 0; left: 0; z-index: -1;">
+</body>
+</html>
